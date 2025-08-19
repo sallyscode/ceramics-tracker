@@ -1,104 +1,192 @@
-/* === Reset and base styles === */
+/* ============================================================================
+   CERAMIC PIECE TRACKER - Stylesheet
+   ============================================================================ */
+
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+
 * {
   box-sizing: border-box;
-  font-family: sans-serif;
   margin: 0;
   padding: 0;
 }
 
 body {
   background: #fafafa;
-  padding: 1rem;
   color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  padding: 1rem;
 }
 
 .container {
-  max-width: 800px;
-  margin: auto;
+  max-width: 900px;
+  margin: 0 auto;
   padding: 1rem;
 }
 
-/* === Form styles === */
+h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   FORM STYLES
+   ============================================================================ */
+
 form {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
 }
 
 form input {
-  flex: 1 1 48%;
-  padding: 0.6rem;
+  flex: 1 1 200px;
+  padding: 0.75rem 1rem;
   font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
 }
 
 form button {
   flex: 1 1 100%;
-  padding: 0.6rem;
+  padding: 0.75rem 1.5rem;
   font-size: 1rem;
-  background-color: #4CAF50;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 form button:hover {
-  background-color: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
 }
 
-/* === Project row wrapper === */
+form button:active {
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   PIECE CARD STYLES
+   ============================================================================ */
+
 .piece-wrapper {
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  transition: background 0.3s;
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
 }
 
-/* === Top controls (edit/delete) === */
+.piece-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.piece-wrapper h3 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   CONTROLS STYLES
+   ============================================================================ */
+
 .piece-controls {
   display: flex;
   justify-content: flex-end;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .piece-controls button {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   background: none;
   border: none;
   cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
 }
+
+.piece-controls button:hover {
+  background: rgba(0,0,0,0.05);
+  transform: scale(1.1);
+}
+
+/* ============================================================================
+   STAGE TRACKER STYLES
+   ============================================================================ */
 
 .tracker {
   display: flex;
-  flex-direction: row;     /* horizontal layout */
   justify-content: space-between;
+  align-items: flex-start;
   flex-wrap: nowrap;
   overflow-x: auto;
-  margin: 1rem 0;
+  margin: 1.5rem 0;
+  padding: 0.5rem 0;
+  gap: 0.5rem;
+}
+
+.stage-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 70px;
+  flex-shrink: 0;
 }
 
 .stage {
-  width: 32px;
-  height: 32px;
-  border: 2px solid #ccc;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e1e8ed;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   background: white;
   font-size: 14px;
-  transition: all 0.2s ease-in-out;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.stage:hover {
+  border-color: #4CAF50;
+  transform: scale(1.05);
 }
 
 .stage.active {
-  background: #4CAF50;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
   color: white;
   border-color: #4CAF50;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
 }
 
 .stage img {
@@ -106,54 +194,153 @@ form button:hover {
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  border: 2px solid white;
 }
 
-.stage-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 50px;
-  flex-shrink: 0;
+.stage-wrapper span {
+  font-size: 11px;
+  margin-top: 8px;
+  text-align: center;
+  color: #666;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
+/* ============================================================================
+   DATE INPUT STYLES
+   ============================================================================ */
 
-/* === Small date labels under tracker === */
 input[class^="date-label-"] {
-  width: 50px;
+  width: 60px;
   text-align: center;
   font-size: 10px;
-  margin-top: 6px;
+  margin-top: 8px;
   color: #666;
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: all 0.2s ease;
 }
 
-/* === Notes area === */
+input[class^="date-label-"]:focus {
+  outline: none;
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.05);
+}
+
+input[class^="date-label-"]:read-only {
+  cursor: default;
+}
+
+/* ============================================================================
+   NOTES AREA STYLES
+   ============================================================================ */
+
 .notes-area {
   width: 100%;
-  margin-top: 1rem;
-  padding: 0.6rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 2px solid #e1e8ed;
+  border-radius: 8px;
   resize: vertical;
-  min-height: 80px;
+  min-height: 100px;
   font-size: 0.95rem;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: border-color 0.2s ease;
 }
 
-/* === File input === */
+.notes-area:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.notes-area::placeholder {
+  color: #999;
+}
+
+/* ============================================================================
+   PHOTO UPLOAD STYLES
+   ============================================================================ */
+
 .upload-photo {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
   font-size: 0.9rem;
+  padding: 0.5rem;
+  border: 2px dashed #e1e8ed;
+  border-radius: 8px;
+  background: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
+.upload-photo:hover {
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.05);
+}
 
-/* === Responsive layout === */
-@media (min-width: 600px) {
-  form input {
-    flex: 1 1 48%;
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0.5rem;
   }
-
-  form button {
+  
+  form {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  
+  form input {
     flex: 1 1 100%;
+  }
+  
+  .piece-wrapper {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .tracker {
+    gap: 0.25rem;
+  }
+  
+  .stage-wrapper {
+    width: 60px;
+  }
+  
+  .stage {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+  
+  .stage-wrapper span {
+    font-size: 10px;
+  }
+  
+  input[class^="date-label-"] {
+    width: 50px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tracker {
+    justify-content: flex-start;
+    padding-bottom: 0.5rem;
+  }
+  
+  .stage-wrapper {
+    width: 55px;
+  }
+  
+  .stage {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
   }
 }
